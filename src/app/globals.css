@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@layer components {
+  .arch-mask {
+    border-top-left-radius: 1000px;
+    border-top-right-radius: 1000px;
+  }
+
+  .arch-mask-bottom {
+    border-bottom-left-radius: 1000px;
+    border-bottom-right-radius: 1000px;
+  }
+
+  .marquee-container {
+    overflow: hidden;
+    white-space: nowrap;
+    display: flex;
+  }
+
+  .marquee-content {
+    display: flex;
+    gap: 2rem;
+    min-width: 100%;
+    animation: marquee 25s linear infinite;
+  }
+
+  .text-stroke {
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.5);
+    color: transparent;
+  }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-100%); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 12s linear infinite;
+}
